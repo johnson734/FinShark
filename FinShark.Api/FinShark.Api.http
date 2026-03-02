@@ -1,0 +1,6 @@
+@FinShark.Api_HostAddress = http://localhost:5291
+
+GET {{FinShark.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

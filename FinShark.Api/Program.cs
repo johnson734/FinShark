@@ -2,6 +2,7 @@ using FinShark.Api.Data;
 using FinShark.Api.Models;
 using FinShark.Api.Repositories;
 using FinShark.Api.Services;
+using FinShark.Middlewares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -90,6 +91,9 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
+
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -102,6 +106,15 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.UseMiddleware<ExceptionMiddleware>();
+//Request Logging
+app.Use(async (context, next) =>
+{
+    Console.WriteLine($"{context.Request.Method} {context.Request.Path}");
+    await next();       
+
+});
 
 app.MapControllers();
 

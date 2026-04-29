@@ -3,6 +3,7 @@ using FinShark.Api.DTOs.Stock;
 using FinShark.Api.Helper;
 using FinShark.Api.Mapper;
 using FinShark.Api.Repositories;
+using FinShark.Filters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -23,6 +24,7 @@ namespace FinShark.Api.Controllers
             this.repo = repo;
         }
 
+        [ValidateSymboFilter]
         [HttpGet]
         public async Task<IActionResult> GetAll([FromQuery] QueryObject query)
         {
